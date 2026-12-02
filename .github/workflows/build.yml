@@ -59,7 +59,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         shell: powershell
         run: |
-          ${{ runner.temp }}\scanner\dotnet-sonarscanner begin /k:"VictorP8_e-comerce-ICS2026-Backend" /o:"VictorP8" /d:sonar.token="${{ secrets.SONAR_TOKEN }}" /d:sonar.cs.opencover.reportsPaths="**/TestResults/**/coverage.opencover.xml" /d:sonar.exclusions="**/bin/**,**/obj/**,**/Migrations/**"
+          ${{ runner.temp }}\scanner\dotnet-sonarscanner begin /k:"VictorP8_e-comerce-ICS2026-Backend" /o:"victorp8" /d:sonar.token="${{ secrets.SONAR_TOKEN }}" /d:sonar.cs.opencover.reportsPaths="**/TestResults/**/coverage.opencover.xml" /d:sonar.exclusions="**/bin/**,**/obj/**,**/Migrations/**"
           dotnet build Dsw2025Tpi.sln --no-incremental
           dotnet test Dsw2025Tpi.sln --no-build --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
           ${{ runner.temp }}\scanner\dotnet-sonarscanner end /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
